@@ -1,0 +1,758 @@
+/* DEVELOPER: YOUR NAME HERE, IS117-XXX, Fall 2026 */
+/* Jetz: Portfolio. Custom styles layered on top of Bootstrap 5.3. */
+/* Theme: midnight blues, cyan highlights, slanted shapes and a tilted menu,
+   inspired by the look of Persona 3 Reload. Fan-inspired styling only. */
+
+/* ------------------------------------------------------------
+   1. Design tokens
+------------------------------------------------------------ */
+:root {
+	--navy: #020a2e;
+	--deep: #051463;
+	--blue: #0b3cff;
+	--azure: #1e90ff;
+	--cyan: #3df2ff;
+	--ice: #eafcff;
+	--muted: #b9ccff;
+	--danger-edge: #ff2d55;
+	--font-display: "Montserrat", "Segoe UI", system-ui, sans-serif;
+	--font-body: "Nunito Sans", "Segoe UI", system-ui, sans-serif;
+	--slant: polygon(7% 0, 100% 0, 93% 100%, 0 100%);
+	--cut: polygon(0 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%);
+}
+
+/* ------------------------------------------------------------
+   2. Base
+------------------------------------------------------------ */
+html {
+	background: var(--navy);
+	scroll-behavior: smooth;
+}
+
+body {
+	font-family: var(--font-body);
+	font-size: 1.0625rem; /* 17px, comfortable to read */
+	line-height: 1.7;
+	color: var(--ice);
+	background: transparent;
+}
+
+/* fixed midnight backdrop: gradient, moonlight glow and faint rain lines */
+body::before {
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	background:
+		radial-gradient(60rem 36rem at 88% -8%, rgba(61, 242, 255, 0.2), transparent 62%),
+		repeating-linear-gradient(115deg, rgba(61, 242, 255, 0.045) 0 2px, transparent 2px 40px),
+		linear-gradient(180deg, #05166e 0%, #031046 38%, #020a2e 80%);
+}
+
+h1, h2, h3, h4, h5, h6 {
+	font-family: var(--font-display);
+	font-weight: 800;
+	font-style: italic;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	line-height: 1.15;
+	color: #fff;
+}
+
+h1 { font-size: clamp(2rem, 5vw + 0.5rem, 3.6rem); }
+h2 { font-size: clamp(1.6rem, 3vw + 0.5rem, 2.4rem); }
+h3 { font-size: clamp(1.25rem, 1.5vw + 0.7rem, 1.65rem); }
+
+a {
+	color: var(--cyan);
+	text-underline-offset: 0.2em;
+}
+a:hover,
+a:focus-visible {
+	color: #fff;
+}
+
+:focus-visible {
+	outline: 3px solid var(--cyan);
+	outline-offset: 3px;
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+}
+
+.lead {
+	color: var(--ice);
+	font-weight: 400;
+}
+
+.text-muted-p3 {
+	color: var(--muted);
+}
+
+/* skip link for keyboard users */
+.skip-link {
+	position: absolute;
+	left: 1rem;
+	top: -4rem;
+	z-index: 2000;
+	background: var(--cyan);
+	color: var(--navy);
+	padding: 0.5rem 1rem;
+	font-weight: 700;
+}
+.skip-link:focus {
+	top: 0.75rem;
+	color: var(--navy);
+}
+
+/* ------------------------------------------------------------
+   3. Navigation bar (Bootstrap navbar, restyled)
+------------------------------------------------------------ */
+.p3-navbar {
+	background: rgba(2, 10, 46, 0.95);
+	backdrop-filter: blur(6px);
+	border-bottom: 3px solid var(--cyan);
+	box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+}
+
+.p3-navbar .navbar-brand {
+	font-family: var(--font-display);
+	font-weight: 800;
+	font-style: italic;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: #fff;
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+}
+.p3-navbar .navbar-brand .brand-sub {
+	color: var(--cyan);
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	font-size: 0.78em;
+}
+.brand-moon {
+	width: 1.7rem;
+	height: 1.7rem;
+	border-radius: 50%;
+	background: radial-gradient(circle at 35% 35%, #eafcff, #3df2ff 55%, #1e90ff);
+	box-shadow: 0 0 14px rgba(61, 242, 255, 0.8);
+	flex: none;
+}
+
+.p3-navbar .nav-link {
+	font-family: var(--font-display);
+	font-weight: 700;
+	font-size: 0.9rem;
+	text-transform: uppercase;
+	letter-spacing: 0.1em;
+	color: #fff;
+	padding: 0.6rem 1.15rem;
+	clip-path: var(--slant);
+	transition: background-color 0.15s, color 0.15s;
+}
+.p3-navbar .nav-link:hover,
+.p3-navbar .nav-link:focus-visible,
+.p3-navbar .nav-link.active,
+.p3-navbar .nav-link.show {
+	background: var(--cyan);
+	color: var(--navy);
+	outline-offset: -3px;
+}
+
+.p3-navbar .navbar-toggler {
+	border: 2px solid var(--cyan);
+	border-radius: 0;
+	padding: 0.4rem 0.65rem;
+}
+
+/* second tier: the dropdown under Rates */
+.p3-navbar .dropdown-menu {
+	background: var(--navy);
+	border: 2px solid var(--cyan);
+	border-radius: 0;
+	padding: 0.4rem;
+	margin-top: 0.4rem;
+	box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+.p3-navbar .dropdown-item {
+	font-family: var(--font-display);
+	font-weight: 600;
+	font-size: 0.85rem;
+	text-transform: uppercase;
+	letter-spacing: 0.07em;
+	color: #fff;
+	padding: 0.65rem 1.1rem;
+}
+.p3-navbar .dropdown-item:hover,
+.p3-navbar .dropdown-item:focus-visible,
+.p3-navbar .dropdown-item.active {
+	background: var(--cyan);
+	color: var(--navy);
+}
+
+@media (max-width: 991.98px) {
+	.p3-navbar .nav-link {
+		clip-path: none;
+	}
+	.p3-navbar .navbar-nav {
+		padding: 0.75rem 0 1rem;
+	}
+}
+
+/* ------------------------------------------------------------
+   4. Buttons
+------------------------------------------------------------ */
+.btn-p3,
+.btn-p3-outline {
+	font-family: var(--font-display);
+	font-weight: 800;
+	font-style: italic;
+	text-transform: uppercase;
+	letter-spacing: 0.1em;
+	border: 0;
+	border-radius: 0;
+	padding: 0.85rem 2rem;
+	clip-path: var(--slant);
+	transition: background-color 0.15s, color 0.15s;
+}
+.btn-p3 {
+	background: var(--cyan);
+	color: var(--navy);
+}
+.btn-p3:hover,
+.btn-p3:focus-visible,
+.btn-p3:active {
+	background: #fff;
+	color: var(--blue);
+	text-decoration: underline;
+}
+.btn-p3-outline {
+	background: rgba(61, 242, 255, 0.12);
+	color: #fff;
+	box-shadow: inset 0 0 0 2px var(--cyan);
+}
+.btn-p3-outline:hover,
+.btn-p3-outline:focus-visible,
+.btn-p3-outline:active {
+	background: var(--cyan);
+	color: var(--navy);
+	text-decoration: underline;
+}
+
+/* small rounded "home" pill, like the one on the original screens */
+.home-pill {
+	display: inline-block;
+	background: #e6e6e6;
+	color: #111;
+	font-weight: 800;
+	font-size: 0.85rem;
+	letter-spacing: 0.04em;
+	padding: 0.3rem 1.1rem;
+	border-radius: 999px;
+	text-decoration: none;
+}
+.home-pill:hover,
+.home-pill:focus-visible {
+	background: var(--cyan);
+	color: var(--navy);
+}
+
+/* ------------------------------------------------------------
+   5. Section headings
+------------------------------------------------------------ */
+.kicker {
+	font-family: var(--font-display);
+	font-weight: 700;
+	font-size: 0.85rem;
+	text-transform: uppercase;
+	letter-spacing: 0.28em;
+	color: var(--cyan);
+	margin-bottom: 0.5rem;
+}
+
+.section-title {
+	display: inline-block;
+	margin-bottom: 1.75rem;
+}
+.section-title::after {
+	content: "";
+	display: block;
+	width: 75%;
+	height: 6px;
+	margin-top: 0.6rem;
+	background: linear-gradient(90deg, var(--cyan), transparent);
+	transform: skewX(-35deg);
+	transform-origin: left;
+}
+
+/* ------------------------------------------------------------
+   6. HOME PAGE template (full-screen hero)
+------------------------------------------------------------ */
+.hero {
+	position: relative;
+	overflow: hidden;
+	display: flex;
+	align-items: center;
+	min-height: min(88vh, 780px);
+	padding: clamp(3rem, 8vw, 6rem) 0 clamp(5rem, 10vw, 8rem);
+}
+
+.hero-moon {
+	position: absolute;
+	right: -7%;
+	top: 46%;
+	width: clamp(19rem, 50vw, 40rem);
+	aspect-ratio: 1;
+	transform: translateY(-50%);
+	border-radius: 50%;
+	opacity: 0.4;
+	background:
+		radial-gradient(circle at 28% 30%, rgba(30, 144, 255, 0.45) 0 7%, transparent 8%),
+		radial-gradient(circle at 62% 62%, rgba(30, 144, 255, 0.4) 0 10%, transparent 11%),
+		radial-gradient(circle at 70% 24%, rgba(30, 144, 255, 0.35) 0 5%, transparent 6%),
+		radial-gradient(circle at 35% 35%, #eafcff 0%, #7defff 38%, #25b7ff 72%, #0a62ff 100%);
+	box-shadow: 0 0 140px 50px rgba(61, 242, 255, 0.35);
+}
+
+/* the bright slanted band along the bottom edge of the hero */
+.hero::after {
+	content: "";
+	position: absolute;
+	left: -5%;
+	right: -5%;
+	bottom: -3.2rem;
+	height: 7rem;
+	background: linear-gradient(90deg, #0a3cff, #1e90ff 55%, #3df2ff);
+	border-top: 4px solid #fff;
+	transform: skewY(-3deg);
+	box-shadow: 0 -10px 40px rgba(61, 242, 255, 0.45);
+}
+
+.hero .container {
+	position: relative;
+	z-index: 1;
+}
+
+.hero-title {
+	font-size: clamp(2.6rem, 8vw, 5.6rem);
+	line-height: 1;
+	text-shadow: 4px 4px 0 rgba(11, 60, 255, 0.75);
+}
+.hero-title span {
+	display: block;
+	color: var(--cyan);
+	font-size: 0.5em;
+	letter-spacing: 0.3em;
+	margin-top: 0.4rem;
+}
+
+/* the tilted menu from the original home screen */
+.p3-menu {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 0.2rem;
+	transform: rotate(-7deg);
+}
+.p3-menu a {
+	display: inline-block;
+	font-family: var(--font-display);
+	font-weight: 800;
+	font-style: italic;
+	font-size: clamp(1.6rem, 4.2vw, 2.7rem);
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	text-decoration: none;
+	color: #fff;
+	text-shadow: 0 3px 0 rgba(2, 10, 46, 0.9);
+	padding: 0.1rem 0.8rem;
+	transition: background-color 0.15s, color 0.15s;
+}
+.p3-menu li:nth-child(2) { margin-right: 1.2rem; }
+.p3-menu li:nth-child(3) { margin-right: 1.8rem; }
+.p3-menu li:nth-child(4) { margin-right: 1.2rem; }
+.p3-menu a:hover,
+.p3-menu a:focus-visible {
+	background: var(--cyan);
+	color: var(--navy);
+	text-shadow: none;
+	clip-path: var(--slant);
+}
+
+@media (max-width: 767.98px) {
+	.p3-menu {
+		transform: rotate(-4deg);
+		align-items: flex-start;
+		margin-top: 1.5rem;
+	}
+	.p3-menu li { margin-right: 0 !important; }
+}
+
+/* steps ("how a commission works") */
+.step-number {
+	font-family: var(--font-display);
+	font-weight: 800;
+	font-style: italic;
+	font-size: 3.4rem;
+	line-height: 1;
+	color: var(--cyan);
+	text-shadow: 3px 3px 0 rgba(11, 60, 255, 0.8);
+}
+
+/* slanted framed image used in the About section */
+.slant-frame {
+	border: 3px solid var(--cyan);
+	box-shadow: 10px 10px 0 rgba(11, 60, 255, 0.7);
+	clip-path: polygon(0 0, 100% 0, 100% 100%, 12% 100%, 0 88%);
+	background: #fff;
+}
+.slant-frame img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 4 / 5;
+	object-fit: cover;
+}
+
+.cta-band {
+	position: relative;
+	background: linear-gradient(100deg, #0a3cff, #1e90ff 60%, #3df2ff);
+	color: var(--navy);
+	border-top: 4px solid #fff;
+	border-bottom: 4px solid #fff;
+	overflow: hidden;
+}
+.cta-band h2,
+.cta-band p {
+	color: var(--navy);
+}
+.cta-band .btn-p3 {
+	background: var(--navy);
+	color: #fff;
+}
+.cta-band .btn-p3:hover,
+.cta-band .btn-p3:focus-visible {
+	background: #fff;
+	color: var(--navy);
+}
+
+/* ------------------------------------------------------------
+   7. Cards (Bootstrap cards, restyled)
+------------------------------------------------------------ */
+.p3-card {
+	height: 100%;
+	color: #fff;
+	background: linear-gradient(160deg, rgba(11, 60, 255, 0.3), rgba(4, 19, 99, 0.95));
+	border: 2px solid rgba(61, 242, 255, 0.6);
+	border-radius: 0;
+	clip-path: var(--cut);
+	transition: transform 0.2s, border-color 0.2s;
+}
+.p3-card:hover,
+.p3-card:focus-within {
+	transform: translateY(-6px);
+	border-color: var(--cyan);
+}
+.p3-card .card-img-top {
+	border-radius: 0;
+	aspect-ratio: 16 / 10;
+	object-fit: cover;
+	border-bottom: 3px solid var(--cyan);
+}
+.p3-card .card-title {
+	color: #fff;
+}
+.p3-card .card-text {
+	color: var(--ice);
+}
+.p3-card .card-body {
+	padding: 1.5rem;
+	display: flex;
+	flex-direction: column;
+}
+.p3-card .card-body .btn {
+	margin-top: auto;
+	align-self: flex-start;
+}
+.p3-card .card-body .card-text {
+	margin-bottom: 1.25rem;
+}
+
+/* flat panel for text content on interior pages */
+.p3-panel {
+	background: rgba(2, 10, 46, 0.72);
+	border: 2px solid rgba(61, 242, 255, 0.4);
+	border-left: 8px solid var(--cyan);
+	padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+/* ------------------------------------------------------------
+   8. INTERIOR PAGE template (banner + main + aside)
+------------------------------------------------------------ */
+.page-banner {
+	position: relative;
+	overflow: hidden;
+	padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(2.25rem, 5vw, 3.75rem);
+	background: linear-gradient(100deg, rgba(5, 20, 99, 0.97) 0 55%, rgba(11, 60, 255, 0.75));
+	border-bottom: 4px solid var(--cyan);
+}
+.page-banner::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	right: 6%;
+	width: 22%;
+	height: 100%;
+	background: rgba(255, 255, 255, 0.07);
+	transform: skewX(-24deg);
+	pointer-events: none;
+}
+.page-banner .container {
+	position: relative;
+	z-index: 1;
+}
+.page-banner h1 {
+	text-shadow: 3px 3px 0 rgba(11, 60, 255, 0.8);
+}
+
+.breadcrumb {
+	--bs-breadcrumb-divider-color: var(--cyan);
+	--bs-breadcrumb-item-active-color: #fff;
+	margin-bottom: 1rem;
+	font-size: 0.95rem;
+}
+
+.side-list .list-group-item {
+	background: rgba(2, 10, 46, 0.72);
+	color: #fff;
+	border-color: rgba(61, 242, 255, 0.35);
+	font-family: var(--font-display);
+	font-weight: 700;
+	font-size: 0.9rem;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	padding: 0.85rem 1.1rem;
+}
+.side-list .list-group-item.active,
+.side-list a.list-group-item:hover,
+.side-list a.list-group-item:focus-visible {
+	background: var(--cyan);
+	color: var(--navy);
+	border-color: var(--cyan);
+}
+
+.aside-art {
+	border: 3px solid var(--cyan);
+	box-shadow: 8px 8px 0 rgba(11, 60, 255, 0.7);
+	overflow: hidden;
+	background: #fff;
+}
+.aside-art img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 4 / 5;
+	object-fit: cover;
+}
+
+/* checklist inside price cards */
+.check-list {
+	list-style: none;
+	padding: 0;
+	margin: 0 0 1.5rem;
+}
+.check-list li {
+	position: relative;
+	padding-left: 1.9rem;
+	margin-bottom: 0.55rem;
+}
+.check-list li::before {
+	content: "";
+	position: absolute;
+	left: 0.15rem;
+	top: 0.5em;
+	width: 0.8rem;
+	height: 0.8rem;
+	background: var(--cyan);
+	transform: rotate(45deg);
+}
+
+.price {
+	font-family: var(--font-display);
+	font-weight: 800;
+	font-style: italic;
+	font-size: clamp(2.4rem, 5vw, 3.4rem);
+	color: var(--cyan);
+	line-height: 1;
+	text-shadow: 3px 3px 0 rgba(11, 60, 255, 0.8);
+}
+
+/* ------------------------------------------------------------
+   9. Past clients: rank bars
+------------------------------------------------------------ */
+.rank-list {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 0.9rem;
+}
+.rank-row {
+	display: grid;
+	grid-template-columns: auto 1fr auto;
+	align-items: center;
+	gap: 1rem;
+	padding: 0.9rem 1.6rem 0.9rem 1rem;
+	color: var(--navy);
+	background: linear-gradient(90deg, #7cf6ff, #27b8ff);
+	clip-path: polygon(0 0, 100% 0, 97% 100%, 0 100%);
+}
+.rank-row .arcana {
+	font-family: var(--font-display);
+	font-weight: 800;
+	font-size: 0.95rem;
+	min-width: 3.4rem;
+	text-align: center;
+	color: #fff;
+	background: var(--navy);
+	padding: 0.35rem 0.5rem;
+	transform: skewX(-12deg);
+}
+.rank-row .client-name {
+	font-family: var(--font-display);
+	font-weight: 800;
+	font-size: 1.15rem;
+	line-height: 1.2;
+	margin: 0;
+	color: var(--navy);
+	text-transform: none;
+	letter-spacing: 0.01em;
+}
+.rank-row .listeners {
+	font-weight: 700;
+	font-size: 0.95rem;
+}
+.rank-row .rank {
+	text-align: right;
+	line-height: 1;
+}
+.rank-row .rank small {
+	display: block;
+	font-family: var(--font-display);
+	font-weight: 800;
+	font-size: 0.7rem;
+	letter-spacing: 0.15em;
+}
+.rank-row .rank strong {
+	font-family: var(--font-display);
+	font-weight: 800;
+	font-style: italic;
+	font-size: 2.3rem;
+}
+.rank-row.is-max {
+	background: #fff;
+	border-right: 10px solid var(--danger-edge);
+}
+.rank-row.is-open {
+	background: linear-gradient(90deg, rgba(124, 246, 255, 0.55), rgba(39, 184, 255, 0.45));
+	color: #fff;
+}
+.rank-row.is-open .client-name,
+.rank-row.is-open .listeners {
+	color: #fff;
+}
+
+@media (max-width: 575.98px) {
+	.rank-row {
+		grid-template-columns: auto 1fr;
+	}
+	.rank-row .rank {
+		grid-column: 1 / -1;
+		text-align: left;
+	}
+}
+
+/* ------------------------------------------------------------
+   10. Contact form
+------------------------------------------------------------ */
+.form-control,
+.form-select {
+	border-radius: 0;
+	background-color: rgba(255, 255, 255, 0.08);
+	border: 2px solid rgba(61, 242, 255, 0.55);
+	color: #fff;
+	padding: 0.7rem 0.9rem;
+	font-size: 1.0625rem;
+}
+.form-control::placeholder {
+	color: var(--muted);
+}
+.form-control:focus,
+.form-select:focus {
+	background-color: rgba(255, 255, 255, 0.12);
+	color: #fff;
+	border-color: var(--cyan);
+	box-shadow: 0 0 0 0.25rem rgba(61, 242, 255, 0.3);
+}
+.form-select option {
+	color: #111;
+	background: #fff;
+}
+.form-label {
+	font-family: var(--font-display);
+	font-weight: 700;
+	font-size: 0.85rem;
+	text-transform: uppercase;
+	letter-spacing: 0.1em;
+	color: var(--cyan);
+}
+.form-check-input {
+	border: 2px solid var(--cyan);
+	background-color: transparent;
+}
+.form-check-input:checked {
+	background-color: var(--cyan);
+	border-color: var(--cyan);
+}
+
+/* ------------------------------------------------------------
+   11. Footer (sticky: body is a column flex box, footer uses mt-auto)
+------------------------------------------------------------ */
+.p3-footer {
+	background: #010620;
+	border-top: 4px solid var(--cyan);
+	color: var(--muted);
+	font-size: 0.95rem;
+}
+.p3-footer a {
+	color: #fff;
+	font-weight: 700;
+}
+.p3-footer a:hover,
+.p3-footer a:focus-visible {
+	color: var(--cyan);
+}
+.p3-footer .fine-print {
+	font-size: 0.85rem;
+	color: var(--muted);
+}
+
+/* ------------------------------------------------------------
+   12. Respect reduced-motion preferences
+------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+	html { scroll-behavior: auto; }
+	* {
+		transition: none !important;
+	}
+	.p3-card:hover,
+	.p3-card:focus-within {
+		transform: none;
+	}
+}
